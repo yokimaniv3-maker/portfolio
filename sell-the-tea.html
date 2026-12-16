@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sell the Tea | Interactive course prototype</title>
+<meta name="description" content="A clickable sales training course prototype by Yokeshwari Manivel, with a view of the triggers, layers and variables behind each screen.">
+<style>
+:root{--navy:#18324e;--teal:#1d6f78;--coral:#c24f30;--gold:#c8923a;--ink:#333d48;--mute:#5d6873;--line:#d5dfe5;--wash:#eff3f6}
+*{box-sizing:border-box;margin:0}
+[hidden]{display:none!important}
+body{font:17px/1.5 "Avenir Next","Nunito Sans","Segoe UI",system-ui,sans-serif;color:var(--ink);background:#fff;min-height:100vh;display:flex;flex-direction:column}
+button,input{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+h1,h2{color:var(--navy);line-height:1.2;text-wrap:balance}h1{font-size:40px}h2{font-size:28px}h2:focus,h1:focus{outline:0}
+.top{background:var(--navy);color:#fff;display:flex;align-items:center;gap:16px;padding:10px 20px;flex-wrap:wrap}
+.top b{font-size:18px}.top .sp{flex:1}
+.top button,.top a{background:transparent;color:#fff;border:1px solid #6f859b;border-radius:8px;padding:6px 14px;font-size:15px;text-decoration:none}
+.top button[aria-expanded=true]{background:#fff;color:var(--navy)}
+.main{flex:1;display:grid;grid-template-columns:210px minmax(0,1fr)}
+.menu{background:var(--wash);padding:18px 12px;border-right:1px solid var(--line)}
+.menu ol{list-style:none;padding:0;display:grid;gap:4px}
+.menu button{width:100%;text-align:left;border:0;background:none;border-radius:8px;padding:9px 10px;font-size:15px;display:flex;gap:10px;line-height:1.3}
+.menu button span{min-width:16px;color:var(--mute);font-variant-numeric:tabular-nums}
+.menu button:disabled{color:#6a7580;cursor:not-allowed}
+.menu button[aria-current]{background:var(--navy);color:#fff}.menu button[aria-current] span{color:#fff}
+.menu .ok span{color:var(--teal);font-weight:700}
+.stage{max-width:1180px;width:100%;margin:0 auto;padding:28px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:36px;align-items:center}
+.scene{position:relative;border-radius:14px;overflow:hidden;border:1px solid var(--line)}.scene svg{display:block;width:100%;height:auto}
+.panel>*+*{margin-top:14px}
+.kick{color:var(--teal);font-weight:600;font-size:15px}
+.say{font-size:20px;font-weight:600;color:var(--navy);background:var(--wash);border-radius:12px;padding:16px 18px}
+.say small{display:block;font-size:14px;color:var(--mute);font-weight:500}
+.ch{display:block;width:100%;text-align:left;background:#fff;border:1.5px solid #9fb0bd;border-radius:10px;padding:13px 16px;line-height:1.4}
+.ch+.ch{margin-top:10px}.ch:hover:not(:disabled){border-color:var(--navy);background:#f7fafb}
+.ch.y{border-color:var(--teal);background:#e8f4f3}.ch.n{border-color:#d9a493;background:#fcf2ee;color:#6b4a3f}
+.ch b{font-weight:700}
+.fb{border-radius:10px;padding:14px 16px;background:#fcf2ee}.fb.y{background:#e8f4f3}.fb{scroll-margin:20px 0 140px}.fb b{color:var(--navy)}
+.btn{background:var(--navy);color:#fff;border:0;border-radius:10px;padding:12px 22px;font-weight:600}.btn:hover{background:#24486d}
+.btn.o{background:#fff;color:var(--navy);box-shadow:inset 0 0 0 1.5px var(--navy)}.btn:disabled{background:#dfe6eb;color:#66727d;cursor:not-allowed}
+.hot{position:absolute;width:54px;height:54px;border-radius:50%;transform:translate(-50%,-50%);background:#fff;border:3px solid var(--coral);color:var(--coral);font-size:24px;font-weight:700;line-height:1;animation:p 1.8s infinite}
+.hot.d{border-color:var(--teal);background:var(--teal);color:#fff;animation:none}
+@keyframes p{50%{box-shadow:0 0 0 9px #c24f3033}}
+.lab{display:block;font-weight:600;margin-bottom:6px}
+input[type=text]{width:100%;max-width:320px;padding:11px 14px;border:1.5px solid #8497a6;border-radius:10px}
+input[type=range]{width:100%;accent-color:var(--teal);height:30px}
+.sum{display:grid;grid-template-columns:1fr auto;gap:6px 20px;font-variant-numeric:tabular-nums}.sum>:nth-child(even){text-align:right}.sum .t{border-top:2px solid var(--navy);padding-top:8px;font-weight:700;color:var(--navy);font-size:22px}
+.trust{display:flex;align-items:center;gap:12px;font-size:15px;font-weight:600;color:var(--navy)}
+.bar{flex:1;height:12px;border-radius:6px;background:#d9e2e8;overflow:hidden}.bar i{display:block;height:100%;background:var(--teal);transition:width .5s}
+fieldset{border:0;padding:0}legend{font-weight:600;color:var(--navy);padding:0;margin-bottom:8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chips label{position:relative}.chips input{position:absolute;opacity:0;inset:0}
+.chips span{display:block;border:1.5px solid #9fb0bd;border-radius:20px;padding:7px 14px;font-size:15px;cursor:pointer}
+.chips input:checked+span{background:var(--navy);border-color:var(--navy);color:#fff}.chips input:focus-visible+span{outline:3px solid var(--gold);outline-offset:2px}
+.mk{font-size:15px;margin-top:6px;font-weight:600}
+.foot{border-top:1px solid var(--line);padding:12px 28px;display:flex;align-items:center;gap:20px}
+.foot .tx{flex:1;font-size:15px;color:var(--mute)}.foot .tx b{color:var(--ink)}
+.dev{background:#10243a;color:#dfe8ee;padding:24px 28px;display:grid;grid-template-columns:1fr 1.5fr 1fr;gap:34px;font-size:15px}
+.dev h3{color:#f0c987;font-size:16px;margin-bottom:8px}.dev ul{padding-left:18px;display:grid;gap:6px}.dev table{width:100%;border-collapse:collapse}.dev td,.dev th{padding:5px 0;border-bottom:1px solid #2c445d;text-align:left;font-weight:500}.dev td{text-align:right;font-variant-numeric:tabular-nums;color:#fff}
+.about{font-size:14px;color:var(--mute);padding:10px 28px 16px}.about a{color:var(--teal)}
+@media(max-width:900px){.main{grid-template-columns:1fr}.menu{display:none}.menu.open{display:block;border-right:0;border-bottom:1px solid var(--line)}.stage{grid-template-columns:1fr;gap:20px;padding:16px;align-items:start}.dev{grid-template-columns:1fr;padding:20px 16px;gap:22px}.foot{padding:12px 16px;flex-wrap:wrap;position:sticky;bottom:0;background:#fff;gap:10px}.foot .tx{order:-1;flex-basis:100%}.foot .btn{flex:1}h1{font-size:32px}h2{font-size:24px}.top{padding:10px 16px;gap:10px}.top .sp{flex-basis:100%;height:0}.hot{width:44px;height:44px;font-size:20px}.about{padding:10px 16px 16px}}
+@media(min-width:901px){#mb{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<header class="top"><b>Sell the Tea</b><span class="sp"></span><button id="mb" aria-expanded="false" aria-controls="menu">Menu</button><button id="db" aria-expanded="false" aria-controls="dev">Behind the build</button><a href="index.html#tea">Exit</a></header>
+<div class="main"><nav class="menu" id="menu" aria-label="Course menu"><ol id="ml"></ol></nav>
+<main class="stage"><div class="scene" id="scene"></div><div class="panel" id="panel"></div></main></div>
+<footer class="foot"><button class="btn o" id="prev">Back</button><p class="tx" id="tx" aria-live="polite"></p><button class="btn" id="next">Next</button></footer>
+<section class="dev" id="dev" hidden aria-label="Behind the build"></section>
+<p class="about">Interactive prototype by Yokeshwari Manivel, planned in the style of an Articulate Storyline course. It is built as a web page with AI help, not in Articulate. People, shop and numbers are made up.</p>
+<noscript><p class="about">This course needs JavaScript.</p></noscript>
+<script>
+const $=(s,r=document)=>r.querySelector(s),el=(t,a={},...k)=>{const e=document.createElement(t);for(const x in a)x==='on'?e.addEventListener('click',a[x]):x==='html'?e.innerHTML=a[x]:e.setAttribute(x,a[x]);e.append(...k);return e};
+const fresh=()=>({name:'',at:0,max:0,trust:40,pick:{},moves:[],clues:[],left:0,tries:0,sum:false,ans:{},first:null,check:null});
+let V=fresh();
+const rs=n=>'₹'+n.toLocaleString('en-IN');
+
+/* ---------- drawings ---------- */
+function person(x,y,o){const m={happy:'M-13 12Q0 25 13 12',calm:'M-10 15Q0 19 10 15',worried:'M-11 19Q0 9 11 19'}[o.mood||'calm'],b=o.mood==='worried'?'M-21-17L-8-21M21-17L8-21':'M-21-19Q-14-24-8-19M21-19Q14-24 8-19';
+const hair=o.long?`<path d="M-42-4Q-44-50 0-50Q44-50 42-4L44 46Q36 54 28 44L30-12Q4-12-12-28Q-20-12-30-10L-28 44Q-38 54-44 46Z" fill="${o.hair}"/>`:`<path d="M-38-4Q-44-48 0-48Q44-48 38-4Q34-24 20-28Q0-22-22-28Q-34-22-38-4Z" fill="${o.hair}"/>`;
+return `<g transform="translate(${x} ${y}) scale(${o.s||1})"><path d="M-72 190V108Q-72 62-26 56H26Q72 62 72 108V190Z" fill="${o.shirt}"/><path d="M-14 34H14V60Q0 76-14 60Z" fill="${o.skin}"/><path d="M-24 56L0 84L24 56L14 50L0 66L-14 50Z" fill="${o.collar||'#fff'}"/>${o.long?`<path d="M-42-4Q-44-50 0-50Q44-50 42-4L44 46Q0 60-44 46Z" fill="${o.hair}"/>`:''}<ellipse cx="0" cy="0" rx="36" ry="42" fill="${o.skin}"/><path d="${b}" stroke="#4b3a30" stroke-width="3" fill="none" stroke-linecap="round"/>${o.long?`<path d="M-37-2Q-40-46 0-46Q40-46 37-2Q30-20 8-30Q-14-12-37-2Z" fill="${o.hair}"/>`:hair}${o.mous?'<path d="M-17 10Q0-1 17 10Q8 13 0 8Q-8 13-17 10Z" fill="#8d9299"/>':''}<circle cx="-14" cy="-6" r="3.6" fill="#22303d"/><circle cx="14" cy="-6" r="3.6" fill="#22303d"/><path d="${o.mous?m.replace(/(\d+)(Q| )/,'$1$2'):m}" stroke="#7c3b2c" stroke-width="3.2" fill="none" stroke-linecap="round" ${o.mous?'transform="translate(0 5)"':''}/>${o.bag?'<path d="M-60 78L40 190" stroke="#8a5d1c" stroke-width="9"/>':''}</g>`}
+const ASHA=(x,y,mood,s)=>person(x,y,{skin:'#b9794f',hair:'#2b2320',shirt:'#1d6f78',long:1,bag:1,mood,s});
+const RAO=(x,y,mood,s)=>person(x,y,{skin:'#a86b45',hair:'#8d9299',shirt:'#e9dcc3',collar:'#f7f0e2',mous:1,mood,s});
+const RAVI=(x,y,mood,s)=>person(x,y,{skin:'#9c6240',hair:'#231c19',shirt:'#c9803a',mood,s});
+const jar=(x,y,c)=>`<rect x="${x}" y="${y}" width="30" height="38" rx="6" fill="${c}"/><rect x="${x+3}" y="${y-8}" width="24" height="9" rx="3" fill="#18324e"/>`;
+function shop(o={}){const J=['#d9603f','#e6b45c','#7fb3a8','#c98f6b','#8fa9c4'];let s='';for(let r=0;r<2;r++){for(let i=0;i<6;i++)s+=jar(58+i*46,96+r*82,J[(i+r*2)%5]);s+=`<rect x="42" y="${134+r*82}" width="296" height="10" rx="3" fill="#8a5d1c"/>`}
+return `<rect width="600" height="480" fill="#f6ead6"/><rect y="400" width="600" height="80" fill="#d9c3a0"/><path d="M0 0H600V34H0Z" fill="#c24f30"/>${[0,1,2,3,4,5].map(i=>`<path d="M${i*100} 34h50v14q-25 22-50 0Z" fill="#c24f30"/><path d="M${i*100+50} 34h50v14q-25 22-50 0Z" fill="#fff"/>`).join('')}${s}
+<rect x="402" y="92" width="140" height="84" rx="4" fill="#fff" stroke="#8d9299" stroke-width="3"/><text x="472" y="126" text-anchor="middle" font-size="17" font-weight="700" fill="#18324e">New signboard</text><text x="472" y="152" text-anchor="middle" font-size="16" fill="#c24f30">Coming soon</text>
+${o.freezer?`<rect x="436" y="262" width="136" height="146" rx="10" fill="#dff0f6" stroke="#1d6f78" stroke-width="4"/><rect x="448" y="274" width="112" height="52" rx="6" fill="#b9dfeb"/><path d="M478 318l8-28h12l8 28z" fill="#e6b45c"/><circle cx="492" cy="288" r="12" fill="#e58bac"/>`:o.ghost?`<rect x="436" y="262" width="136" height="146" rx="10" fill="none" stroke="#8a5d1c" stroke-width="4" stroke-dasharray="12 9"/>`:''}${o.people||''}
+<rect x="0" y="${o.ct||368}" width="${o.cw||390}" height="112" fill="#a8743a"/><rect x="0" y="${(o.ct||368)-10}" width="${(o.cw||390)+12}" height="16" rx="4" fill="#8a5d1c"/>
+${o.bill===false?'':`<g transform="translate(262 ${(o.ct||368)-54}) rotate(-5)"><rect width="78" height="50" rx="3" fill="#fff" stroke="#9fb0bd" stroke-width="2"/><text x="39" y="20" text-anchor="middle" font-size="13" font-weight="700" fill="#18324e">Power bill</text><path d="M12 30h54M12 39h36" stroke="#9fb0bd" stroke-width="4"/></g>`}`}
+const svg=(t,b)=>`<svg viewBox="0 0 600 480" role="img" aria-label="${t}">${b}</svg>`;
+const cup=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M0 0H70L62 62Q60 72 50 72H20Q10 72 8 62Z" fill="#fff" stroke="#18324e" stroke-width="4"/><path d="M5 12H65L62 30H8Z" fill="#b8702f"/><path d="M68 14q26 0 20 22q-6 14-24 12" fill="none" stroke="#18324e" stroke-width="5"/><path d="M22-12q-10-14 0-26t0-24M42-12q-10-14 0-26t0-24" fill="none" stroke="#9fb0bd" stroke-width="5" stroke-linecap="round"/></g>`;
+const stall=m=>svg('Ravi stands at a tea stall, hot and tired after his visits',`<rect width="600" height="480" fill="#dcecf0"/><circle cx="520" cy="76" r="40" fill="#f2c14e"/><rect y="396" width="600" height="84" fill="#cdb991"/><rect x="40" y="60" width="14" height="340" fill="#8a5d1c"/><rect x="330" y="60" width="14" height="340" fill="#8a5d1c"/><path d="M14 40H370L344 92H40Z" fill="#1d6f78"/><text x="192" y="75" text-anchor="middle" font-size="26" font-weight="700" fill="#fff">Tea</text>${ASHA(188,196,'happy',.95)}<rect x="30" y="336" width="326" height="100" fill="#a8743a"/><rect x="22" y="326" width="342" height="16" rx="4" fill="#8a5d1c"/>${cup(260,268,.72)}<path d="M74 326v-34q0-18 22-18h24q22 0 22 18v34zM142 296l22-10" fill="#8d9299" stroke="#5d6873" stroke-width="5"/>${RAVI(466,232,m,1.12)}`);
+
+/* ---------- screens ---------- */
+const TEA=[['“This is the best tea in the city.”','This is about your tea. Ravi is thinking about his time.'],['“Please buy it. I have a target to reach.”','This is about you. Ravi gets nothing from it.'],['“You have ten minutes. This is ready in two, and you can drink it in the shade.”','It answers his worry about time, then shows what he gets.']];
+const W1=[['“Our ice cream is famous, sir. Customers will come running.”','He asked about his bill, and you talked about the brand.'],['“I can see the bill is on your mind. Shall we work out what is left for you each month, after power?”','You named his worry and offered to look at the numbers together.'],['“A freezer uses very little power. Please don’t worry.”','This pushes his worry away. He still does not know the cost.']];
+const W2=[['“That must have been frustrating. I will come on Tuesday at 11 with the papers. Here is my number.”','You heard him, then made a small promise he can check.'],['“That was not our company, sir.”','It may be true, but he still has no reason to trust you.'],['“We are very busy, but we will try our best.”','“We will try” sounds like the promise that was broken.']];
+const MOVES=[['Answer the worry','“You have ten minutes. It is ready in two.”','“Here is the power cost, in rupees.”'],['Show the benefit','“You will walk into the meeting fresh.”','“This much is left for you every month.”'],['Keep your word','“If it is cold, I will bring you another.”','“I will come on Tuesday at 11.”']];
+const CLUES=[['Power bill',61,68,'The power bill is on the counter. He may worry about the cost of a freezer.'],['Empty corner',84,70,'There is an empty corner near the door. A freezer could fit without blocking anyone.'],['Old notice',79,42,'A company promised a new signboard last year, and it never came. He may not trust promises.']];
+const CHECK=[['“The freezer needs only this corner. Your door stays clear.”',0],['“After power, ₹2,700 stays with you every month.”',1],['“I said 11 o’clock, so I am here at 11.”',2]];
+const RENT=4000,POWER=1300;
+const right={tea:2,w1:1,w2:0};
+const done=k=>(V.pick[k]||[]).includes(right[k]);
+const moodFor=k=>{const p=V.pick[k]||[];return done(k)?'happy':p.length?'worried':'calm'};
+function add(n){V.trust=Math.max(0,Math.min(100,V.trust+n))}
+function choices(k,list,scored){const w=el('div'),p=V.pick[k]||[],ok=done(k);
+ list.forEach((c,i)=>{const b=el('button',{class:'ch'+(p.includes(i)?(i===right[k]?' y':' n'):''),'data-i':i,on(){(V.pick[k]=V.pick[k]||[]).push(i);if(scored)add(i===right[k]?(V.pick[k].length===1?20:10):-10);draw(1)}},c[0]);if(ok||p.includes(i))b.disabled=true;w.append(b)});
+ const last=p[p.length-1];if(last!=null){const y=last===right[k];w.append(el('div',{class:'fb'+(y?' y':''),role:'status',style:'margin-top:14px'},el('b',{},y?'That works. ':'Not yet. '),list[last][1]+(y?'':' Try another reply.')))}return w}
+const trust=()=>el('div',{class:'trust'},'Mr Rao’s trust',el('span',{class:'bar',html:`<i style="width:${V.trust}%"></i>`}),String(V.trust));
+const S=[
+{t:'Welcome',h:1,ok:()=>true,nx:'Start',scene:()=>svg('Asha, a sales rep, with a large cup of tea',`<rect width="600" height="480" fill="#1d6f78"/><circle cx="300" cy="250" r="190" fill="#2d858f"/>${ASHA(210,206,'happy',1.5).replace('#1d6f78','#e6b45c')}${cup(368,290,1.7)}`),
+ body:()=>{const i=el('input',{type:'text',id:'nm',maxlength:'20',autocomplete:'off'});i.value=V.name;i.oninput=()=>{V.name=i.value.trim();dev()};return [el('p',{class:'kick'},'A short course for field sales reps'),el('h1',{tabindex:'-1'},'Sell the Tea'),el('p',{},'Today you will ask a shop owner to keep an ice-cream freezer in his shop. First, you will practise with something smaller: one cup of tea.'),el('p',{},'It takes a few minutes.'),el('div',{},el('label',{class:'lab',for:'nm'},'Your first name (optional)'),i)]},
+ foot:'Asha is your guide.',goal:'Set the goal and lower the fear: start with tea, not with a contract.',tr:['When the learner types a name, set Name to the typed value','When the learner clicks Start, jump to the next slide'],ly:['Base layer only']},
+{t:'Sell a cup of tea',ok:()=>done('tea'),scene:()=>stall(moodFor('tea')==='calm'?'worried':moodFor('tea')),
+ body:()=>[el('h2',{tabindex:'-1'},'Sell a cup of tea'),el('p',{},'Ravi has walked to three shops in the sun. His next meeting is in ten minutes. What do you say to him?'),choices('tea',TEA)],
+ foot:()=>done('tea')?'The same idea will work in the shop.':'Choose a line to continue.',goal:'Learners find the idea by themselves before they are told the rule.',tr:['When the learner clicks a reply, show the Correct or Try again layer','When the Correct layer opens, change Ravi’s state to Happy','When the Correct layer opens, change the Next button to Normal'],ly:['Base','Correct','Try again (one for each wrong reply)']},
+{t:'Three moves',ok:()=>V.moves.length===3,scene:()=>{const i=V.cur??-1;return svg('Three numbered steps, from the tea stall to the shop',`<rect width="600" height="480" fill="#eff3f6"/>${[0,1,2].map(n=>{const on=V.moves.includes(n),x=110+n*190,y=340-n*95;return `<rect x="${x-80}" y="${y}" width="160" height="${480-y}" fill="${on?['#1d6f78','#c8923a','#c24f30'][n]:'#cbd6de'}"/><text x="${x}" y="${y+62}" text-anchor="middle" font-size="48" font-weight="700" fill="${on?'#fff':'#5d6873'}">${n+1}</text>`}).join('')}${cup(72,254,.9)}<g transform="translate(442 62)"><rect width="100" height="84" rx="6" fill="#fff" stroke="#18324e" stroke-width="4"/><path d="M-8 0H108V26H-8Z" fill="#c24f30"/><rect x="36" y="44" width="28" height="40" fill="#18324e"/></g>`)},
+ body:()=>{const a=[el('h2',{tabindex:'-1'},'Three moves that work'),el('p',{},'Open each move. See how the tea line becomes a shop line.')],w=el('div');MOVES.forEach((m,i)=>{const on=V.cur===i;const b=el('button',{class:'ch'+(V.moves.includes(i)?' y':''),'aria-expanded':on,'data-i':i,on(){V.cur=i;if(!V.moves.includes(i))V.moves.push(i);draw(1)}},el('b',{},(i+1)+'. '+m[0]));w.append(b);if(on)w.append(el('div',{class:'fb y',role:'status',style:'margin:8px 0 10px',html:`<b>With tea:</b> ${m[1]}<br><b>In the shop:</b> ${m[2]}`}))});a.push(w);return a},
+ foot:()=>`${V.moves.length} of 3 moves opened.`,goal:'Name the pattern, and link the known (tea) to the new (the shop).',tr:['When the learner clicks a move, show its layer and set its state to Visited','When Moves opened = 3, change the Next button to Normal'],ly:['Base','Move 1','Move 2','Move 3']},
+{t:'Look around',ok:()=>V.clues.length===3,scene:()=>svg('Mr Rao’s shop, with a power bill on the counter, an empty corner and an old notice',shop({people:RAO(160,232,'calm',1),ghost:1})),
+ hot:1,body:()=>{const a=[el('h2',{tabindex:'-1'},'Look before you speak'),el('p',{},'You reach Mr Rao’s shop. Find three clues in the picture. They tell you what he may worry about.')];const u=el('div');CLUES.forEach((c,i)=>{if(V.clues.includes(i))u.append(el('div',{class:'fb y',style:'margin-top:10px'},el('b',{},c[0]+'. '),c[3]))});u.setAttribute('role','status');a.push(u);return a},
+ foot:()=>`${V.clues.length} of 3 clues found.`,goal:'Build the habit of noticing the shop before starting the pitch.',tr:['When the learner clicks a hotspot, show the clue and add 1 to Clues found','When Clues found = 3, change the Next button to Normal'],ly:['Base','Clue: power bill','Clue: empty corner','Clue: old notice']},
+{t:'The first worry',ok:()=>done('w1'),scene:()=>svg('Mr Rao talks with Asha across the counter',shop({people:RAO(140,232,moodFor('w1'),1)+ASHA(470,262,done('w1')?'happy':'calm',1.15)})),
+ body:()=>[el('h2',{tabindex:'-1'},'The first worry'),el('p',{class:'say'},el('small',{},'Mr Rao'),'“My power bill is already high. Why should I keep your freezer here?”'),choices('w1',W1,1),trust()],
+ foot:()=>done('w1')?'Now show him the numbers.':'Choose your reply.',goal:'Practise move 1: answer the worry he really has.',tr:['When the first reply is correct, add 20 to Trust','When a reply is wrong, subtract 10 from Trust and change Mr Rao’s state to Worried','When a later reply is correct, add 10 to Trust'],ly:['Base','Correct','Try again: brand','Try again: no answer']},
+{t:'Show the numbers',ok:()=>V.sum,scene:()=>svg('The freezer fits in the empty corner of the shop',shop({people:RAO(140,232,V.sum?'happy':V.tries?'worried':'calm',1),freezer:1})),
+ body:()=>{const r=el('input',{type:'range',min:'0',max:String(RENT),step:'100',id:'sl'}),o=el('span',{class:'t',id:'lv'},rs(V.left));r.value=V.left;const say=()=>r.setAttribute('aria-valuetext',rs(V.left));say();r.oninput=()=>{V.left=+r.value;o.textContent=rs(V.left);say();dev()};if(V.sum)r.disabled=true;
+ const a=[el('h2',{tabindex:'-1'},'Show the numbers'),el('p',{},'Move the slider to show Mr Rao what is left for him each month.'),el('div',{class:'sum'},el('span',{},'Rent we pay him'),el('span',{},rs(RENT)),el('span',{},'Power the freezer uses'),el('span',{},'− '+rs(POWER)),el('span',{class:'t'},'Left for him'),o),el('div',{},el('label',{class:'lab',for:'sl'},'What is left each month'),r)];
+ if(!V.sum)a.push(el('button',{class:'btn',id:'sub',on(){V.tries++;if(V.left===RENT-POWER){V.sum=true;add(V.tries===1?20:10)}else if(V.tries<3)add(-10);draw(1)}},'Show Mr Rao'));
+ if(V.sum)a.push(el('div',{class:'fb y',role:'status'},el('b',{},'That works. '),'“₹2,700 for a corner I don’t use. Now I understand.”'));else if(V.tries)a.push(el('div',{class:'fb',role:'status'},el('b',{},'Not yet. '),V.left>RENT-POWER?'That is too high. Take away the power cost from the rent.':'That is too low. He keeps more than this.'));a.push(trust());return a},
+ foot:()=>V.sum?'He can see the benefit in his own numbers.':'The numbers are made up for practice.',goal:'Practise move 2: turn the benefit into a number the owner can check.',tr:['When the slider moves, set Left each month to the slider value','When the learner clicks Show Mr Rao, compare Left each month with 2,700','If it is equal, show Correct; if it is more, show Too high; if it is less, show Too low','Add 20 to Trust on the first try, or 10 on a later try; the first two wrong tries subtract 10'],ly:['Base','Correct','Too high','Too low']},
+{t:'The second worry',ok:()=>done('w2'),scene:()=>svg('Mr Rao points to a promise another company did not keep',shop({people:RAO(140,232,moodFor('w2')==='calm'?'worried':moodFor('w2'),1)+ASHA(470,262,done('w2')?'happy':'calm',1.15)})),
+ body:()=>[el('h2',{tabindex:'-1'},'The second worry'),el('p',{class:'say'},el('small',{},'Mr Rao'),'“Last year a company promised me a signboard. Nobody came back.”'),choices('w2',W2,1),trust()],
+ foot:()=>done('w2')?'One quick check is left.':'Choose your reply. Remember the old notice.',goal:'Practise move 3, using the clue from the shop.',tr:['When the first reply is correct, add 20 to Trust','When a reply is wrong, subtract 10 from Trust','When the Correct layer opens, change Mr Rao’s state to Happy'],ly:['Base','Correct','Try again: not us','Try again: we will try']},
+{t:'Quick check',ok:()=>!!V.done,scene:()=>{const e=V.done;return e?svg('Asha and Mr Rao at the end of the visit',shop({people:RAO(140,232,V.trust>=50?'happy':'calm',1)+ASHA(470,262,'happy',1.15),bill:false,freezer:0})):svg('A cup of tea next to a check list',`<rect width="600" height="480" fill="#f6ead6"/><rect x="250" y="70" width="270" height="340" rx="12" fill="#fff" stroke="#18324e" stroke-width="5"/><rect x="330" y="52" width="110" height="38" rx="8" fill="#18324e"/>${[0,1,2].map(i=>`<rect x="282" y="${132+i*86}" width="42" height="42" rx="8" fill="${['#1d6f78','#c8923a','#c24f30'][i]}"/><path d="M344 ${144+i*86}h140M344 ${164+i*86}h96" stroke="#9fb0bd" stroke-width="9" stroke-linecap="round"/>`).join('')}${cup(84,270,1.6)}`)},
+ body:()=>{if(V.done){const e=V.trust>=80?['Mr Rao says yes','“Bring the papers on Tuesday at 11. I will be here.”']:V.trust>=50?['Mr Rao wants one more visit','“Come on Tuesday at 11. Then I will decide.”']:['Mr Rao needs more time','“Let me think. Call me next month.”'];
+  return [el('p',{class:'kick'},'Your result'),el('h2',{tabindex:'-1'},e[0]),el('p',{class:'say'},el('small',{},'Mr Rao'),e[1]),trust(),el('p',{},`${V.name?V.name+', you':'You'} matched ${V.first} of 3 lines on the first try.`),el('p',{html:'<b>Take this to your next visit:</b> answer the worry, show the benefit, keep your word.'}),el('button',{class:'btn',id:'again',on(){V=fresh();draw()}},'Play again')]}
+  const a=[el('h2',{tabindex:'-1'},'Which move is it?'),el('p',{},'Match each line to the move it uses.')];
+  CHECK.forEach((c,i)=>{const ch=el('div',{class:'chips'});MOVES.forEach((m,j)=>{const r=el('input',{type:'radio',name:'q'+i,value:j});if(V.ans[i]===j)r.checked=true;r.onchange=()=>{V.ans[i]=j;V.check=null;document.querySelectorAll('.mk').forEach(x=>x.remove());$('#sb').disabled=Object.keys(V.ans).length<3;dev()};ch.append(el('label',{},r,el('span',{},m[0])))});
+   const f=el('fieldset',{},el('legend',{},c[0]),ch);if(V.check)f.append(el('p',{class:'mk',style:`color:${V.check[i]?'#1d6f78':'#a8401f'}`},V.check[i]?'Correct':'Try another move'));a.push(f)});
+  const all=V.check&&V.check.every(Boolean);const b=el('button',{class:'btn',id:'sb',on(){if(all){V.done=true;return draw()}V.check=CHECK.map((c,i)=>V.ans[i]===c[1]);if(V.first==null)V.first=V.check.filter(Boolean).length;draw(1)}},all?'See how it ended':'Check my answers');b.disabled=Object.keys(V.ans).length<3;a.push(b);return a},
+ foot:()=>V.done?'You have finished the course.':'Match all three lines to see how the visit ended.',goal:'Check that learners can spot each move in a new line.',tr:['When the learner clicks Check my answers, mark each line','The first time only, set First-try score to the number correct','At the end: if Trust is 80 or more, show Yes; if it is 50 to 79, show One more visit; if not, show More time'],ly:['Base','Marked answers','Result: yes','Result: one more visit','Result: more time']}
+];
+function dev(){const s=S[V.at],d=$('#dev');if(d.hidden)return;const li=a=>'<ul>'+a.map(x=>`<li>${x}</li>`).join('')+'</ul>';d.innerHTML=`<div><h3>Why this screen is here</h3><p>${s.goal}</p><h3 style="margin-top:18px">Layers</h3>${li(s.ly)}</div><div><h3>Triggers</h3>${li(s.tr)}</div><div><h3>Variables now</h3><table>${[['Name',null],['Trust',V.trust],['Moves opened',V.moves.length],['Clues found',V.clues.length],['Left each month',V.left.toLocaleString('en-IN')],['First-try score',V.first??'not set']].map(([k,v])=>`<tr><th>${k}</th><td>${v===null?'<span id="vn"></span>':v}</td></tr>`).join('')}</table></div>`;$('#vn').textContent=V.name||'empty'}
+const ck=(x,i)=>x.ok()&&(i<V.max||i===S.length-1);
+function draw(stay){const s=S[V.at],ok=s.ok();V.max=Math.max(V.max,ok&&V.at<S.length-1?V.at+1:V.at);
+ const f=stay&&document.activeElement?.dataset?.i,sc=$('#scene');sc.innerHTML=s.scene();
+ if(s.hot)CLUES.forEach((c,i)=>{const on=V.clues.includes(i);sc.append(el('button',{class:'hot'+(on?' d':''),style:`left:${c[1]}%;top:${c[2]}%`,'aria-label':c[0]+(on?', found':''),'data-i':i,on(){if(!on){V.clues.push(i);draw(1)}}},on?'✓':'?'))});
+ const p=$('#panel');p.replaceChildren(...s.body());
+ const t=$('#tx');t.replaceChildren(el('b',{},`${V.at+1} of ${S.length}. `),typeof s.foot==='function'?s.foot():s.foot);
+ $('#prev').disabled=V.at===0;const n=$('#next');n.hidden=V.at===S.length-1;n.disabled=!ok;n.textContent=s.nx||'Next';
+ $('#ml').replaceChildren(...S.map((x,i)=>{const b=el('button',{on(){go(i)}},el('span',{},ck(x,i)?'✓':String(i+1)),x.t);const li=el('li',{class:ck(x,i)?'ok':''},b);if(i>V.max)b.disabled=true;if(i===V.at)b.setAttribute('aria-current','page');return li}));
+ dev();
+ if(!stay){if(draw.n)$('h1,h2',p)?.focus({preventScroll:true});scrollTo(0,0)}else if(f!=null){const b=document.querySelector(`.stage [data-i="${f}"]:not(:disabled)`)||document.querySelector('.stage .ch:not(:disabled)');(b||(ok&&!n.hidden?n:null))?.focus({preventScroll:true})}if(stay)[...p.querySelectorAll('.fb')].pop()?.scrollIntoView({block:'nearest'});draw.n=1}
+function go(i){if(i<0||i>V.max||i>=S.length)return;V.at=i;$('#menu').classList.remove('open');$('#mb').setAttribute('aria-expanded','false');draw()}
+$('#prev').onclick=()=>go(V.at-1);$('#next').onclick=()=>go(V.at+1);
+$('#db').onclick=e=>{const d=$('#dev');d.hidden=!d.hidden;e.currentTarget.setAttribute('aria-expanded',!d.hidden);dev();if(!d.hidden)d.scrollIntoView({block:'nearest',behavior:'smooth'})};
+$('#mb').onclick=e=>{const o=$('#menu').classList.toggle('open');e.currentTarget.setAttribute('aria-expanded',o)};
+draw();
+</script></body></html>
