@@ -57,12 +57,14 @@ fieldset{border:0;padding:0}legend{font-weight:600;color:var(--navy);padding:0;m
 @media(max-width:900px){.main{grid-template-columns:1fr}.menu{display:none}.menu.open{display:block;border-right:0;border-bottom:1px solid var(--line)}.stage{grid-template-columns:1fr;gap:20px;padding:16px;align-items:start}.dev{grid-template-columns:1fr;padding:20px 16px;gap:22px}.foot{padding:12px 16px;flex-wrap:wrap;position:sticky;bottom:0;background:#fff;gap:10px}.foot .tx{order:-1;flex-basis:100%}.foot .btn{flex:1}h1{font-size:32px}h2{font-size:24px}.top{padding:10px 16px;gap:10px}.top .sp{flex-basis:100%;height:0}.hot{width:44px;height:44px;font-size:20px}.about{padding:10px 16px 16px}}
 @media(min-width:901px){#mb{display:none}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.story{width:100%;box-sizing:border-box;max-width:860px;margin:0 auto;padding:48px 20px 24px}.story h2{margin:0 0 8px}.story p{margin:0 0 18px}.story video{display:block;width:100%;height:auto;aspect-ratio:7/4;border-radius:14px;background:#18324e}.story .sm{font-size:15px;margin:12px 0 0}
 </style></head><body>
-<header class="top"><b>Sell the Tea</b><span class="sp"></span><button id="mb" aria-expanded="false" aria-controls="menu">Menu</button><button id="db" aria-expanded="false" aria-controls="dev">Behind the build</button><a href="index.html#tea">Exit</a></header>
+<header class="top"><b>Sell the Tea</b><span class="sp"></span><button id="mb" aria-expanded="false" aria-controls="menu">Menu</button><button id="db" aria-expanded="false" aria-controls="dev">Behind the build</button><a href="index.html#work">Exit</a></header>
 <div class="main"><nav class="menu" id="menu" aria-label="Course menu"><ol id="ml"></ol></nav>
 <main class="stage"><div class="scene" id="scene"></div><div class="panel" id="panel"></div></main></div>
 <footer class="foot"><button class="btn o" id="prev">Back</button><p class="tx" id="tx" aria-live="polite"></p><button class="btn" id="next">Next</button></footer>
 <section class="dev" id="dev" hidden aria-label="Behind the build"></section>
+<section class="story" id="story"><h2>The tea story</h2><p>Asha wants to rent a shop. First, she makes tea.</p><video controls playsinline preload="none" poster="video/tea.jpg" width="1260" height="720" aria-label="Animated story: Asha makes tea for Mr Pillai"><source src="video/tea.mp4" type="video/mp4"><track kind="captions" src="video/tea.vtt" srclang="en" label="English" default></video><p class="sm">Video made with Canva AI from my own story and script.</p></section>
 <p class="about">Interactive prototype by Yokeshwari Manivel, planned in the style of an Articulate Storyline course. It is built as a web page with AI help, not in Articulate. People, shop and numbers are made up.</p>
 <noscript><p class="about">This course needs JavaScript.</p></noscript>
 <script>
