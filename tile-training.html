@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Training for a tile company | Yokeshwari Manivel</title><meta name="description" content="Three training samples for showroom and dealer teams: flip cards, a clay story video and a lesson in a group chat."><meta property="og:title" content="Training for a tile company | Yokeshwari Manivel"><meta property="og:image" content="https://yokimaniv3-maker.github.io/portfolio/images/tile-story.jpg">
+<style>
+:root{--ink:#1d2624;--soft:#53605c;--line:#cfd7d3;--bg:#eef1ef;--card:#17443c;--gold:#f2c66d}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 "Avenir Next",Avenir,"Segoe UI",system-ui,sans-serif}
+.top{background:var(--card);color:#fff;padding:10px 20px;font-size:15.5px;text-align:center}.top b{color:var(--gold)}
+main{max-width:1160px;margin:0 auto;padding:18px 20px 36px}
+header{display:flex;flex-wrap:wrap;gap:10px 28px;align-items:center;justify-content:space-between;margin-bottom:14px}
+h1{font-size:clamp(26px,3.3vw,36px);line-height:1.08;margin:0;font-weight:700;letter-spacing:-.01em}
+button{font-family:inherit}nav{display:flex;flex-wrap:wrap;gap:6px}nav button{font-weight:600;font-size:16px;line-height:1;padding:12px 16px;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:99px;cursor:pointer}
+nav button[aria-pressed=true]{background:var(--card);border-color:var(--card);color:#fff}
+button:focus-visible{outline:3px solid #c98a12;outline-offset:3px}
+#stage{position:relative}#scene{border-radius:14px;overflow:hidden}
+.say{position:absolute;left:13.5%;top:4%;width:23.5%;background:#fff;border-radius:16px;padding:13px 17px;font-size:clamp(14px,1.6vw,18.5px);line-height:1.3;font-weight:600}
+.say:after{content:"";position:absolute;left:20%;bottom:-17px;border:9px solid transparent;border-top-color:#fff}
+#slabs{position:absolute;left:38.5%;right:2%;top:3.5%;bottom:4%;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:1fr 1fr;gap:14px}
+.fc{perspective:1100px;background:none;border:0;padding:0;color:inherit;text-align:left;cursor:pointer;border-radius:6px;min-height:0}
+.in{position:relative;display:block;height:100%;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.3,.7,.2,1)}
+.fc[aria-pressed=true] .in{transform:rotateY(180deg)}
+.fr,.bk{position:absolute;inset:0;border-radius:6px;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden}
+.fr{background-size:cover;background-position:center;box-shadow:0 5px 12px #0003}.fr span{position:absolute;left:0;right:0;bottom:0;background:#fff;padding:7px 11px;font-size:14px;line-height:1.25}.fr b{display:block;font-size:16px}
+.fc:hover .fr{box-shadow:0 0 0 3px var(--gold)}
+.bk{background:#fff;transform:rotateY(180deg);padding:0 12px 8px;font-size:15px;line-height:1.3;box-shadow:0 5px 12px #0003}
+.bk .v{display:block;margin:0 -12px 7px;padding:7px 12px;color:#fff;font-weight:700;font-size:15px}.v.a{background:#1c6b4a}.v.b{background:#8a5a00}.v.c{background:#a3352b}
+.bk b{display:block;font-size:15.5px;line-height:1.2}.bk p{margin:5px 0 0}.bk strong{display:block;font-size:14px;color:var(--card)}.bk p+p strong{color:#8d3127}
+#home{display:none;position:absolute;right:2%;bottom:4%}.go{font-weight:700;font-size:17px;padding:13px 20px;border-radius:99px;border:0;background:var(--gold);color:#1d2624;cursor:pointer}
+.row{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:50px;margin:14px 0 8px}.row h2{font-size:19px;margin:0}.row .go[hidden]{display:none}
+#qs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}#qs button{font-size:17px;line-height:1.35;font-weight:600;text-align:left;background:#fff;border:1px solid var(--line);border-radius:12px;padding:15px 17px;cursor:pointer;color:var(--ink)}#qs button:hover{border-color:var(--card)}#qs button[aria-pressed=true]{background:#dcebe5;border-color:var(--card)}
+.reveal{animation:wipe .9s cubic-bezier(.3,.7,.2,1)}@keyframes wipe{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+footer{margin-top:20px;font-size:14px;color:var(--soft);max-width:92ch}
+.athome #slabs{display:none}
+#scene{position:relative;aspect-ratio:1500/844;background:#e4ddd2}#room img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}#cp{position:absolute;left:0;bottom:0;height:100%;width:auto;display:block}
+#note{position:absolute;right:12px;bottom:10px;background:#17201ed9;color:#fff;font-size:14px;padding:5px 11px;border-radius:6px}#note[hidden]{display:none}
+#sw{display:none;grid-template-columns:repeat(6,1fr);gap:12px}.inhome #sw{display:grid}.inhome #qs{display:none}
+#sw button{border:1px solid var(--line);background:#fff;border-radius:10px;padding:0 0 9px;overflow:hidden;cursor:pointer;font-size:15px;font-weight:600;color:var(--ink);line-height:1.25}#sw i{display:block;height:74px;background-size:cover;margin-bottom:8px}#sw button[aria-pressed=true]{box-shadow:0 0 0 3px var(--card)}
+@media(max-width:1080px){#slabs{position:static;grid-template-columns:1fr 1fr;grid-template-rows:none;grid-auto-rows:300px;margin-top:12px}.say{width:52%;left:44%;top:8%;padding:9px 13px}.say:after{left:-9px;bottom:14px;border-top-color:transparent;border-right-color:#fff;border-left:0}#qs{grid-template-columns:1fr}#note{font-size:12px;right:6px;bottom:6px}main{padding:14px 14px 28px}.row{flex-wrap:wrap}}
+@media(max-width:700px){#sw{grid-template-columns:repeat(3,1fr)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.kick{flex-basis:100%;margin:0 0 -6px;font-size:16px;font-weight:700;color:var(--card)}
+.smp{margin-top:56px;padding-top:34px;border-top:2px solid var(--line)}.smp .kick{margin:0 0 4px}.smp h2.t{font-size:clamp(26px,3.3vw,36px);line-height:1.1;margin:0 0 10px;letter-spacing:-.01em}.smp p{margin:0 0 18px;max-width:62ch;font-size:18px}
+video{display:block;width:100%;background:#10201c;border-radius:14px}.two{display:grid;grid-template-columns:minmax(0,390px) minmax(0,1fr);gap:48px;align-items:center}.two ol{margin:0;padding:0;list-style:none;max-width:30em}.two li{padding:16px 0;border-top:1px solid var(--line);font-size:18px}.two li b{display:block}
+main>footer{margin-top:48px}
+@media(max-width:760px){.two{grid-template-columns:1fr;gap:22px}.two video{max-width:390px;margin:0 auto}}
+</style></head><body>
+<div class="top"><a href="index.html#work" style="color:inherit;font-weight:700">Yokeshwari Manivel’s portfolio</a> &nbsp;|&nbsp; <b>Prototype.</b> Training for a tile company’s showroom teams</div>
+<main><header><p class="kick">Sample 1: flip cards</p><h1>Which surface feels like home?</h1><nav aria-label="Room they are shopping for" id="nav"></nav></header>
+<div id="stage"><div id="scene"><div id="room"></div><img id="cp" alt=""><span id="note" hidden>AI illustration, not a real room</span></div><div class="say" id="say" aria-live="polite"></div><div id="slabs"></div></div>
+<div class="row"><h2 id="h2">Choose a question. The right slab will turn.</h2><button class="go" id="go" hidden></button></div>
+<div id="qs"></div><div id="sw" role="group" aria-label="Try another surface in this room"></div>
+<section class="smp"><p class="kick">Sample 2: story video</p><h2 class="t">Murugan anna learns to pitch</h2><p>A shop owner in Tamil Nadu stops starting with price. He asks two questions first, and then shows the right slab.</p><video id="v2" controls playsinline preload="metadata" src="video/tile-story.mp4" poster="images/tile-story.jpg" aria-label="Clay story video about a shop owner learning to pitch, with captions"></video></section>
+<section class="smp"><p class="kick">Sample 3: chat lesson</p><div class="two"><video id="v3" controls playsinline preload="metadata" src="video/tile-chat.mp4" poster="images/tile-chat.jpg" aria-label="A lesson shared in a dealer group chat, with replies and a video call, in Hindi with English captions"></video><div><h2 class="t">Training inside a dealer chat</h2><p>For dealers in small towns, in their own language. This one is in Hindi with English captions.</p><ol><li><b>Every day</b>One short video, on one product tip.</li><li><b>They reply</b>A message or a voice note, so the trainer knows who understood.</li><li><b>Every Friday</b>One small video call to share what customers said.</li></ol></div></div></section>
+<footer>Practice samples, not official company material. Finish names and test numbers come from a tile maker’s public product pages. The room advice is training guidance and needs a check by a technical team. The slabs are drawings. The couple, the rooms and the clay videos are made with AI. The people and chat messages are made up.</footer>
+</main><script>
+const IMG={"w_roccia": "images/tile-w-roccia.jpg", "w_neo": "images/tile-w-neo.jpg", "w_omogenea": "images/tile-w-omogenea.jpg", "w_marble": "images/tile-w-marble.jpg", "w_midas": "images/tile-w-midas.jpg", "w_marmo": "images/tile-w-marmo.jpg", "b_neo": "images/tile-b-neo.jpg", "hall_midas": "images/tile-hall-midas.jpg", "hall_marmo": "images/tile-hall-marmo.jpg", "balcony_marmo": "images/tile-balcony-marmo.jpg", "balcony_midas": "images/tile-balcony-midas.jpg", "bathroom_omogenea": "images/tile-bathroom-omogenea.jpg", "bathroom_neo": "images/tile-bathroom-neo.jpg", "bathroom_marble": "images/tile-bathroom-marble.jpg", "hall_roccia": "images/tile-hall-roccia.jpg", "kitchen_roccia": "images/tile-kitchen-roccia.jpg", "balcony_omogenea": "images/tile-balcony-omogenea.jpg", "bathroom_marmo": "images/tile-bathroom-marmo.jpg", "b_marble": "images/tile-b-marble.jpg", "b_omogenea": "images/tile-b-omogenea.jpg", "bathroom_midas": "images/tile-bathroom-midas.jpg", "hall_neo": "images/tile-hall-neo.jpg", "balcony_roccia": "images/tile-balcony-roccia.jpg", "kitchen_neo": "images/tile-kitchen-neo.jpg", "b_marmo": "images/tile-b-marmo.jpg", "bathroom_roccia": "images/tile-bathroom-roccia.jpg", "b_midas": "images/tile-b-midas.jpg", "hall_marble": "images/tile-hall-marble.jpg", "kitchen_midas": "images/tile-kitchen-midas.jpg", "balcony_neo": "images/tile-balcony-neo.jpg", "kitchen_marble": "images/tile-kitchen-marble.jpg", "kitchen_marmo": "images/tile-kitchen-marmo.jpg", "b_roccia": "images/tile-b-roccia.jpg", "kitchen_omogenea": "images/tile-kitchen-omogenea.jpg", "balcony_marble": "images/tile-balcony-marble.jpg", "hall_omogenea": "images/tile-hall-omogenea.jpg", "couple": "images/tile-couple.webp"};
+const pic=(r,k)=>IMG[(r==='Bedroom'?'b':r.toLowerCase())+'_'+k];
+const M={marble:['Marmo, white','White marble look'],marmo:['Marmo, warm','Beige marble look'],neo:['Neo','Concrete look'],midas:['Midas','Slate look'],roccia:['Roccia','Rocky look'],omogenea:['Omogenea','Lava stone look']};
+const V={a:'Good for',b:'Take care in',c:'Not the best for'};
+// per room: q = [question, slab, what they say at home]; s = slab: [verdict, finish, good, think twice, what they say at home]
+const R={
+Kitchen:{hi:'Hello! We’re looking for a kitchen top.',q:[['We cook with turmeric every day. Is white okay?','marble'],['What hides small cooking marks?','marmo'],['We use heavy vessels. Which one is tough?','omogenea']],s:{
+marble:['b','Seta Dura finish','Bright and clean. It takes in very little water, so spills stay on top.','Yellow and red spills show at once. Wipe them soon.','It’s so bright! We’ll keep a cloth ready for the turmeric.'],
+marmo:['a','Seta Dura finish','The warm pattern hides small marks. The satin finish is hard to scratch.','Light areas can still show turmeric. Wipe it soon.','It looks like marble, and I’m not scared to cook!'],
+neo:['b','Granulo Naturale','Plain, modern and easy to match with any cabinet.','Matte tops can show oily fingers. Test a sample first.','Simple and modern. Just like us.'],
+midas:['a','Brillio finish','Resists stains and scratches. Quiet colour, soft texture.','Texture needs a proper wipe, not a quick one.','Even Monday morning will feel quiet here.'],
+roccia:['c','Pietra Naturale','Lovely as a feature wall, away from the stove.','A rough top can hold oil and flour. Hard to roll chapati on it.','Beautiful, but maybe on the wall, not the top.'],
+omogenea:['a','Full body','Hardness 8 on the product sheet. The colour runs all the way through.','Dark tops show flour and dried water. Edges can still chip.','Big vessels, big cooking. This one can take it.']}},
+Bathroom:{hi:'Hi! We’re doing up our bathroom.',q:[['Amma lives with us. Which one is safer to walk on?','marmo'],['We love shiny white. Can it go on the floor?','marble'],['Can it feel like a bath in the hills?','roccia']],s:{
+marble:['c','Luminoso, high shine','Beautiful on the walls. It makes a small room feel bigger.','Not on a wet floor. Its wet grip is low, at 0.19.','Let’s keep the shiny one for the walls.'],
+marmo:['a','Balancio, anti-skid','R10 slip rating and the best wet grip in Marmo, at 0.51.','Ask for Balancio by name. Other Marmo finishes grip less.','It’s pretty, and Amma can walk safely. Both!'],
+neo:['a','Granulo Naturale','Dry matte surface with good grip. Calm and plain.','Soap marks can show on matte grey. Rinse after use.','No shine, no fuss. I like this.'],
+midas:['b','Brillio finish','Quiet slate look for the walls. Resists stains.','For the floor, check the slip rating first.','So peaceful. I may never come out.'],
+roccia:['a','Pietra Naturale','Feels like real stone under your feet, with good grip.','Texture needs a brush now and then.','It feels like our trip to Kodaikanal.'],
+omogenea:['b','Full body','R10 slip rating. Strong and very different.','Dark colours show soap and hard water marks.','Like a hotel bathroom, but it’s ours.']}},
+Bedroom:{hi:'We want a bedroom that lets us rest.',q:[['We come home tired. Which one feels calm?','midas'],['We don’t like glare. What’s softer?','marmo'],['Is black too heavy for a small bedroom?','omogenea']],s:{
+marble:['b','Seta Dura finish','Light and airy. Good for a small, dark room.','White can feel cold. Add a rug and warm light.','It feels fresh, like clean sheets.'],
+marmo:['a','Opaco Naturale, matte','Warm colour and no glare. Looks close to natural stone.','The softest Marmo finish, at 4. Put pads under furniture.','It’s warm, like early morning.'],
+neo:['b','Granulo Naturale','Simple and modern. Lets the furniture stand out.','Grey can feel plain. Add wood and fabric.','Just us and a good book.'],
+midas:['a','Brillio finish','Inspired by slate and Zen gardens. Quiet and soft to look at.','See the slab in evening light before you decide.','I can already feel my shoulders drop.'],
+roccia:['b','Pietra Naturale','Good on the wall behind the bed.','On the floor, some people find it rough on bare feet.','It feels like a cabin in the hills.'],
+omogenea:['c','Full body','Good as one dark wall in a big, bright room.','In a small room, a dark floor can feel closed in.','Too dark for us here. Maybe for the hall.']}},
+Hall:{hi:'We want guests to stop and smile.',q:[['We want people to say wow. What should we see?','marble'],['Kids and a dog run here all day. Which one lasts?','omogenea'],['We like simple and modern. Anything plain?','neo']],s:{
+marble:['a','Luminoso, high shine','Reflects light like a mirror. Grand and bright.','Keep it dry. Avoid it near a wet entrance or wash area.','Look at that light! Call everyone home.'],
+marmo:['a','Seta Dura finish','Warm and grand. Scratch-tough, with a soft shine.','Less mirror-like than Luminoso. Compare both.','It feels rich, but still like home.'],
+neo:['a','Granulo Naturale','Plain and calm. Works with any furniture.','A large grey hall may need colour from rugs or art.','Now our red sofa will shine.'],
+midas:['a','Brillio finish','Soft slate look. Resists stains and scratches.','It’s a quiet look, not a grand one.','Guests will stay for a second coffee.'],
+roccia:['b','Pietra Naturale','Strong as a feature wall.','A rough floor makes furniture sit unevenly. Check first.','That wall is like a piece of a hill.'],
+omogenea:['a','Full body','Made for busy floors. Abrasion Class IV, and wear shows less.','Dark floors show dust and pet hair.','Run, kids, run!']}},
+Balcony:{hi:'We want to drink our tea outside.',q:[['It rains here a lot. What has good grip?','omogenea'],['Can it feel close to nature?','roccia'],['Can we use the shiny white one here too?','marble']],s:{
+marble:['c','Luminoso, high shine','Good inside, in a dry hall.','Not where it rains. Its wet grip is low, at 0.19.','No, we may slip. Let’s keep it for the hall.'],
+marmo:['b','Balancio, anti-skid','Marble look outside, with an R10 slip rating.','Only in Balancio. Light colours show mud.','Marble in the rain. Who knew?'],
+neo:['a','Granulo Naturale','Dry matte surface with good grip.','Dust shows on plain grey. Sweep often.','Bring the chairs. Bring the tea.'],
+midas:['b','Brillio finish','Slate look that suits plants and wood.','Check the slip rating before using it in rain.','Quiet, like a garden.'],
+roccia:['a','Pietra Naturale','Feels like real stone, with good grip. Resists dust.','Ask for the slip rating if water collects there.','The hills came to our balcony.'],
+omogenea:['a','Full body','R10 slip rating. Strong, and the colour runs through.','Dark stone can get hot in strong sun.','Rain on black stone. So beautiful.']}}};
+document.getElementById('cp').src=IMG.couple;
+let room='Kitchen',pick=null,home=false,tm;const $=i=>document.getElementById(i),K=Object.keys(M);
+const speak=t=>$('say').textContent='“'+t+'”';
+function showStore(){home=false;$('stage').classList.remove('athome');document.querySelector('main').classList.remove('inhome');$('room').innerHTML='';$('note').hidden=true;$('cp').alt='A couple looking at stone slabs in a store';go()}
+function go(){const g=$('go');g.hidden=!pick;g.textContent=home?'Back to the store':'See it '+(room==='Balcony'?'on':'in')+' their '+room.toLowerCase();$('h2').textContent=home?M[pick][0]+' '+(room==='Balcony'?'on':'in')+' their '+room.toLowerCase():'Choose a question. The right slab will turn.'}
+function slabs(){$('slabs').innerHTML=K.map(k=>{const s=R[room].s[k];return`<button class="fc" data-k="${k}" aria-pressed="false"><span class="in"><span class="fr" style="background-image:url(${IMG['w_'+k]})"><span><b>${M[k][0]}</b>${M[k][1]}</span></span><span class="bk"><span class="v ${s[0]}">${V[s[0]]} ${room.toLowerCase()}</span><b>${M[k][0]}</b>${s[1]}<p><strong>Good</strong>${s[2]}</p><p><strong>Watch out</strong>${s[3]}</p></span></span></button>`}).join('').replace(/<p>/g,'<p style="display:block">');label()}
+function label(){for(const b of $('slabs').children){const k=b.dataset.k,s=R[room].s[k],on=k===pick;b.setAttribute('aria-pressed',on);b.setAttribute('aria-label',on?`${M[k][0]}, ${s[1]}. ${V[s[0]]} ${room.toLowerCase()}. Good: ${s[2]} Watch out: ${s[3]}`:`${M[k][0]}, ${M[k][1]}`)}}
+function qs(){$('qs').innerHTML=R[room].q.map((q,i)=>`<button data-i="${i}" aria-pressed="false">${q[0]}</button>`).join('')}
+function turn(k){pick=k;label();go()}
+function setRoom(r){clearTimeout(tm);room=r;pick=null;$('nav').innerHTML=Object.keys(R).map(x=>`<button aria-pressed="${x===r}">${x}</button>`).join('');showStore();slabs();qs();speak(R[r].hi)}
+$('nav').onclick=e=>{const b=e.target.closest('button');if(b)setRoom(b.textContent)};
+$('qs').onclick=e=>{const b=e.target.closest('button');if(!b)return;clearTimeout(tm);if(home)showStore();for(const x of $('qs').children)x.setAttribute('aria-pressed',x===b);const q=R[room].q[b.dataset.i];speak(q[0]);turn(null);if($('stage').getBoundingClientRect().top<0)$('stage').scrollIntoView({behavior:'smooth'});tm=setTimeout(()=>{turn(q[1])},matchMedia('(prefers-reduced-motion:reduce)').matches?0:900)};
+$('slabs').onclick=e=>{const b=e.target.closest('.fc');if(!b)return;clearTimeout(tm);for(const x of $('qs').children)x.setAttribute('aria-pressed',false);const k=b.dataset.k;if(pick===k){turn(null);speak(R[room].hi)}else{turn(k);speak('Tell us about '+M[k][0].replace(',','')+'.')}};
+function showHome(k){home=true;pick=k;$('stage').classList.add('athome');document.querySelector('main').classList.add('inhome');$('note').hidden=false;$('cp').alt='';
+const w=$('room'),im=new Image();im.src=pic(room,k);im.alt=`The couple ${room==='Balcony'?'on':'in'} their ${room.toLowerCase()} with ${M[k][0]}`;im.className='reveal';w.append(im);while(w.children.length>2)w.firstChild.remove();
+speak(R[room].s[k][4]);$('sw').innerHTML=K.map(x=>`<button data-k="${x}" aria-pressed="${x===k}"><i style="background-image:url(${IMG['w_'+x]})"></i>${M[x][0]}</button>`).join('');label();go()}
+$('sw').onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.k;showHome(k);$('sw').querySelector(`[data-k=${k}]`).focus({preventScroll:true})};
+$('go').onclick=()=>{if(home){showStore();speak('Show us one more?')}else showHome(pick)};
+setRoom('Kitchen');
+{const r=K&&Object.keys(R).find(x=>'#'+x.toLowerCase()===location.hash);if(r){setRoom(r);showHome(R[r].q[0][1])}}
+</script><script>for(const v of document.querySelectorAll('video'))v.onplay=()=>{for(const o of document.querySelectorAll('video'))if(o!==v)o.pause()}</script></body></html>
